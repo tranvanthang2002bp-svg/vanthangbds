@@ -106,6 +106,9 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:3px solid var(--
 .chev::after{content:"";position:absolute;left:50%;top:44%;width:9px;height:9px;border-right:2.5px solid #032a33;border-bottom:2.5px solid #032a33;transform:translate(-50%,-50%) rotate(45deg)}
 .acc[open] .chev{transform:rotate(180deg)}
 .acc[open]{padding-bottom:14px}
+.vid{margin:0 0 24px}
+.vbox{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#03222d}
+.vbox iframe{width:100%;height:100%;border:0;display:block}
 .note{font-size:14px;color:var(--mute);margin:10px 0 0}
 .pcta{margin-top:16px}
 .sub{margin-top:28px}
@@ -204,6 +207,7 @@ const P=[
  tbl:"Loại căn và diện tích",
  rows:[["Mio","Studio","35–41 m²"],["Nido","2PN 1WC","51–56 m²"],["Amo, Amo góc","2PN","63–67 m²"],["Rico","3PN","87–89 m²"],["Shophouse","Khối đế","106–146 m²"],["Nhà vườn","Tháp A2, A3","Nhắn em"]],
  note:"Diện tích tim tường theo tài liệu chủ đầu tư.",
+ prog:{id:"1P8jliq0048SIGCL8F7b4QdrVgF1npEcr",t:"Video tiến độ thực tế"},
  subT:"3 tháp giai đoạn 1",
  cards:[{n:"Tháp A1 · Wellness Onsen",d:"1.106 căn, 9 shophouse",p:"36 tầng, 3 hầm."},{n:"Tháp A2 · Detox 1",d:"825 căn, 9 nhà vườn, 2 shophouse",p:"39 tầng, hầm chung.",hot:"Chuẩn bị mở bán"},{n:"Tháp A3 · Detox 2",d:"753 căn, 7 nhà vườn, 6 shophouse",p:"39 tầng, hầm chung."}]}
 ];
@@ -230,6 +234,7 @@ document.getElementById("projects").innerHTML=P.map(p=>`
  <div class="ph">${lg(p)}<h2>${esc(p.name)}</h2><span class="tag">${esc(p.tag)}</span></div>
  <p class="where">${esc(p.where)}</p>
  <div class="gal" data-p="${p.id}"></div>
+ ${p.prog?`<details class="acc vid"><summary><h3>${esc(p.prog.t)}</h3><span class="chev" aria-hidden="true"></span></summary><div class="vbox" data-id="${p.prog.id}"></div><p class="note"><a href="https://drive.google.com/file/d/${p.prog.id}/view">Mở video trên Google Drive</a></p></details>`:""}
  <div class="figs">${p.figs.map(f=>`<div class="fig"><b>${f[0]}</b><span>${esc(f[1])}</span></div>`).join("")}</div>
  <div class="cols">
   <div><h3>Điểm nổi bật</h3><ul>${p.hi.map(h=>`<li>${esc(h)}</li>`).join("")}</ul></div>
@@ -240,6 +245,7 @@ document.getElementById("projects").innerHTML=P.map(p=>`
 </div></section>`).join("");
 
 drawGal();matchMedia("(max-width:700px)").addEventListener("change",drawGal);
+document.querySelectorAll(".vid").forEach(d=>d.addEventListener("toggle",()=>{const b=d.querySelector(".vbox");if(d.open&&!b.firstChild){const f=document.createElement("iframe");f.src="https://drive.google.com/file/d/"+b.dataset.id+"/preview";f.allow="autoplay; fullscreen";f.allowFullscreen=true;f.title="Video tiến độ thực tế";b.appendChild(f);}}));
 const bar=document.getElementById("barbtn");
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const p=P.find(x=>x.id===e.target.id);bar.textContent=p?"Nhắn Zalo nhận bảng giá "+p.name:"Nhắn Zalo nhận bảng giá";}})},{rootMargin:"-45% 0px -45% 0px"});
 document.querySelectorAll(".proj,.hero,.other,.contact").forEach(el=>io.observe(el));
